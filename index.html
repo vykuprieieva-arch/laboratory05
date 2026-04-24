@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Task Manager</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+    <script src="./script.js" defer></script>
+  </head>
+  <body>
+    <main class="app">
+      <section class="app__hero">
+        <p class="app__eyebrow">Laboratory work 5</p>
+        <h1 class="app__title">Task Manager</h1>
+        <p class="app__subtitle">
+          Vanilla JavaScript Todo App з DOM-маніпуляцією, подіями та REST API.
+        </p>
+      </section>
+
+      <section class="task-panel" aria-labelledby="task-panel-title">
+        <h2 class="sr-only" id="task-panel-title">Керування завданнями</h2>
+
+        <form class="task-form" id="task-form" autocomplete="off">
+          <label class="task-form__label" for="task-input">Нове завдання</label>
+          <div class="task-form__group">
+            <input
+              class="task-form__input"
+              id="task-input"
+              name="task"
+              type="text"
+              placeholder="Введіть назву завдання..."
+              aria-describedby="task-form-help"
+            />
+            <button class="task-form__submit" id="add-task-btn" type="submit" disabled>
+              Додати
+            </button>
+          </div>
+          <p class="task-form__help" id="task-form-help">
+            Enter — додати, Escape — очистити поле.
+          </p>
+        </form>
+
+        <div class="task-toolbar">
+          <div class="task-search">
+            <label class="task-search__label" for="search-input">Пошук</label>
+            <input
+              class="task-search__input"
+              id="search-input"
+              type="search"
+              placeholder="Пошук за текстом..."
+            />
+          </div>
+
+          <div class="task-filters" role="tablist" aria-label="Фільтри завдань">
+            <button class="task-filter is-active" type="button" data-filter="all">Всі</button>
+            <button class="task-filter" type="button" data-filter="active">Активні</button>
+            <button class="task-filter" type="button" data-filter="completed">Виконані</button>
+          </div>
+
+          <div class="task-stats" aria-live="polite">
+            <span class="task-stats__label">Активних завдань</span>
+            <strong class="task-stats__value" id="active-count">0</strong>
+          </div>
+        </div>
+
+        <div class="task-status" aria-live="polite" aria-atomic="true">
+          <div class="task-status__loader is-hidden" id="loader">
+            <span class="task-status__spinner" aria-hidden="true"></span>
+            <span class="task-status__text">Завантаження...</span>
+          </div>
+          <p class="task-status__error is-hidden" id="error-message"></p>
+        </div>
+
+        <ul class="task-list" id="task-list" aria-live="polite" aria-label="Список завдань"></ul>
+
+        <div class="task-empty is-hidden" id="empty-state">
+          Завдань поки немає.
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
